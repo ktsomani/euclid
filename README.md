@@ -6,6 +6,12 @@ With **Qwen3.5 2B Q4_K_M**, [verify.sh](verify.sh) passed **20/20 checks**. All 
 
 The Windows x64 release is a standalone `euclid.exe` that takes a local GGUF file. [Download v0.1](../../releases/tag/v0.1).
 
+## Demo
+
+![20-second split-screen replay showing raw Qwen and Euclid on the same Rust fixture](assets/euclid-demo.gif)
+
+The GIF replays captured outputs from Qwen3.5 2B Q4_K_M. Raw Qwen supplies a signature for a missing function. Euclid returns `UNKNOWN` for that query and cites the indexed declaration on a real query.
+
 ## Build
 
 Use Rust 1.87 or newer, a C/C++ toolchain, CMake 3.19 or newer, and libclang for bindgen. Set `LIBCLANG_PATH` to the directory containing the libclang library if bindgen cannot locate it. Cargo fetches dependencies during initial setup. With that cache populated, `--offline` builds from it. For the Windows GNU target, use a MinGW-w64 compiler on `PATH` and select an installed CMake generator such as Ninja.
