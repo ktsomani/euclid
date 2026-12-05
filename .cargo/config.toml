@@ -1,0 +1,7 @@
+[env]
+CMAKE_PROJECT_INCLUDE = { value = "native/mingw.cmake", relative = true }
+CXXSTDLIB_STATIC_x86_64_pc_windows_gnu = "1"
+
+[target.x86_64-pc-windows-gnu]
+linker = "x86_64-w64-mingw32-gcc"
+rustflags = ["-C", "link-arg=-static", "-C", "link-arg=-lstdc++", "-C", "link-arg=-lwinpthread"]
